@@ -13,7 +13,11 @@ cp -avf "/ctx/system_files"/. /
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # this installs a package from fedora repos
-dnf5 install -y tmux
+# Install COSMIC Desktop Environment
+dnf5 group install -y cosmic-desktop
+
+# Refresh system metadata
+dnf5 clean all
 
 # Use a COPR Example:
 #
