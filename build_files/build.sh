@@ -2,21 +2,24 @@
 
 set -ouex pipefail
 
-# Copy the contents of system_files/ of the git repo to /
+# system_files/ aus dem Repository ins Image kopieren (Template-Standard)
 cp -avf "/ctx/system_files"/. /
 
-### Install packages
+### COSMIC installieren
+# Offizielle Fedora-Paketgruppe (NICHT "cosmic-desktop", das ist ein COPR-Paket)
+dnf5 group install -y cosmic-desktop-environment
 
-# Packages can be installed from any enabled yum repo on the image.
-# RPMfusion repos are available by default in ublue main images
-# List of rpmfusion packages can be found here:
-# https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
+# Optional, falls die Gruppe unerwünschte Zusatzprogramme mitbringt
+# (im Build-Log nachsehen; Bazzite setzt auf Flatpaks):
+# dnf5 group install -y cosmic-desktop-environment --exclude=firefox,libreoffice*
 
-# this installs a package from fedora repos
-# Install COSMIC Desktop Environment
-dnf5 group install -y cosmic-desktop
+### Display Manager: SDDM behalten, cosmic-greeter nicht verwenden
+systemctl disable cosmic-greeter.service greetd.service || true
+systemctl enable sddm.service
 
-# Refresh system metadata
+# Kontrolle im Build-Log: muss auf sddm.service zeigen
+ls -l /etc/systemd/system/display-manager.service || true
+
 dnf5 clean all
 
 # Use a COPR Example:
