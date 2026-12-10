@@ -7,18 +7,14 @@ cp -avf "/ctx/system_files"/. /
 
 ### COSMIC installieren
 # Offizielle Fedora-Paketgruppe (NICHT "cosmic-desktop", das ist ein COPR-Paket)
-dnf5 -y group install cosmic-desktop-environment --skip-broken
+dnf5 -y group install cosmic-desktop-environment --skip-broken # Paketkonflikte direkt lösen Bazzite > alles andere
 
 # Optional, falls die Gruppe unerwünschte Zusatzprogramme mitbringt
 # (im Build-Log nachsehen; Bazzite setzt auf Flatpaks):
 # dnf5 group install -y cosmic-desktop-environment --exclude=firefox,libreoffice*
 
-### Display Manager: SDDM behalten, cosmic-greeter nicht verwenden
+### Display Manager: cosmic-greeter nicht verwenden
 systemctl disable cosmic-greeter.service greetd.service || true
-# systemctl enable sddm.service
-
-# Kontrolle im Build-Log: muss auf sddm.service zeigen
-# ls -l /etc/systemd/system/display-manager.service || true
 
 dnf5 clean all
 
