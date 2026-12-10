@@ -15,10 +15,10 @@ dnf5 -y group install cosmic-desktop-environment --skip-broken
 
 ### Display Manager: SDDM behalten, cosmic-greeter nicht verwenden
 systemctl disable cosmic-greeter.service greetd.service || true
-systemctl enable sddm.service
+# systemctl enable sddm.service
 
 # Kontrolle im Build-Log: muss auf sddm.service zeigen
-ls -l /etc/systemd/system/display-manager.service || true
+# ls -l /etc/systemd/system/display-manager.service || true
 
 dnf5 clean all
 
