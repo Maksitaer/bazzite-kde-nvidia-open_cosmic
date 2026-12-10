@@ -7,7 +7,7 @@ cp -avf "/ctx/system_files"/. /
 
 ### COSMIC installieren
 # Offizielle Fedora-Paketgruppe (NICHT "cosmic-desktop", das ist ein COPR-Paket)
-dnf5 group install -y cosmic-desktop-environment
+dnf5 -y group install cosmic-desktop-environment --skip-broken
 
 # Optional, falls die Gruppe unerwünschte Zusatzprogramme mitbringt
 # (im Build-Log nachsehen; Bazzite setzt auf Flatpaks):
